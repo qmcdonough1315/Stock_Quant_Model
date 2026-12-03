@@ -1,0 +1,10 @@
+# Pins needed by vendored modules/point_in_time.py,
+# modules/dynamic_beta_estimator.py, and this repo's config/tests surface.
+# Do not add lightgbm, yfinance, pandas-datareader, supabase, databento,
+# thetadata, or alpaca-py.
+numpy==2.5.5
+pandas==3.1.1
+pykalman==0.11.2
+python-dotenv==1.2.4
+scikit-learn==1.9.1
+scipy==1.18.1
