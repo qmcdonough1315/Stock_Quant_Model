@@ -1,0 +1,8 @@
+ticker,inception_date,delist_date,listing_type,source
+AAA,2018-01-15,,US,fixture
+ADR1,2017-06-01,,ADR,fixture
+NEW,2020-06-01,,US,fixture
+DEAD,2015-01-01,2020-06-15,US,fixture
+CHEAP,2016-01-01,,US,fixture
+ILLIQ,2016-01-01,,US,fixture
+MISS,2016-01-01,,US,fixture
