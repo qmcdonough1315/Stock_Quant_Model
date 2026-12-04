@@ -1,0 +1,7 @@
+Symbol|Security Name|Market Category|Test Issue|Financial Status|Round Lot Size|ETF|NextShares
+AAA|Alpha Common Stock|Q|N|N|100|N|N
+ZZETF|Some Equity ETF|G|N|N|100|Y|N
+TESTX|Test Issue Corp|Q|Y|N|100|N|N
+AAA-W|Alpha Warrant|Q|N|N|100|N|N
+AAA-P|Alpha Preferred Stock|Q|N|N|100|N|N
+File Creation Time: 1201202617:01

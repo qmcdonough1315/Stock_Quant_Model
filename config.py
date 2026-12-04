@@ -7,8 +7,11 @@ byte-identical (see docs/VENDOR.md).
 
 from __future__ import annotations
 
+import os
+from pathlib import Path
+
 # ---------------------------------------------------------------------------
-# Book / sleeve (Phase 0)
+# Book / sleeve (Phase 0 locks — do not change)
 # ---------------------------------------------------------------------------
 
 BENCHMARK_TICKER = "VOO"
@@ -16,12 +19,36 @@ LONG_ONLY = True
 SLEEVE_CAPITAL_USD = 0  # paper sleeve sized at $0 until OOS beats VOO
 TRADABLE_LISTINGS = ("US", "ADR")  # non-US listings research-only
 FORECAST_HORIZON_MONTHS = 3
-# Empty placeholder — universe curation is a later phase (no ETF list).
+# Optional explicit overlay; empty = derive membership from universe history.
 STOCK_UNIVERSE: list[str] = []
 
 # Ken French monthly factor files for calendar month T are typically published
 # early in T+1. At a month-end T decision, only factors through T-1 are known.
 KEN_FRENCH_PUBLICATION_LAG_MONTHS = 1
+
+# ---------------------------------------------------------------------------
+# Universe filters (Phase 1) — starting floors; revisit with liquidity research
+# ---------------------------------------------------------------------------
+
+# Starting floor: keep names above typical penny-stock territory.
+MIN_PRICE_USD = 5.0
+# Starting floor: 20-trading-day average dollar volume (close * volume).
+MIN_DOLLAR_ADV_USD = 1_000_000.0
+# Seasoning for stock membership; pass into universe_asof (do not edit vendored
+# MIN_LISTED_MONTHS).
+STOCK_MIN_LISTED_MONTHS = 12
+# Lookback window (trading days) for price / ADV filters ending on the as-of date.
+STOCK_LIQUIDITY_LOOKBACK_DAYS = 20
+
+# On-disk cache root (gitignored via data/ and *.parquet). Never commit caches.
+DATA_CACHE_DIR = Path(__file__).resolve().parent / "data"
+
+# Free Nasdaq Trader dumps are current snapshots, not a CRSP-quality dead-name
+# list. Keep this False until a survivorship-complete history exists.
+STOCK_SURVIVORSHIP_COMPLETE = False
+
+# FRED / ALFRED API key (optional; refresh script needs it for live pulls).
+FRED_API_KEY = os.environ.get("FRED_API_KEY", "")
 
 # ---------------------------------------------------------------------------
 # Kalman knobs (used by vendored dynamic_beta_estimator via getattr)
@@ -87,17 +114,30 @@ FACTOR_STALE_AFTER_MONTHS = 2
 # modules.point_in_time (data_staleness_records).
 MACRO_STALE_AFTER_MONTHS = 1
 
-# Placeholder: empty FRED id → column map. Needed by modules.point_in_time
-# (macro vintage / feature helpers). Populate in a later data phase.
-MACRO_FRED_SERIES: dict[str, str] = {}
+# Phase 1 v1 FRED / ALFRED map only (six series). Needed by
+# modules.point_in_time (macro_asof / vintage feature helpers).
+MACRO_FRED_SERIES: dict[str, str] = {
+    # Unrevised credit / regime series (ordinary FRED observations).
+    "BAA10Y": "credit_spread",
+    "BAMLC0A0CM": "ig_oas",
+    "BAMLH0A0HYM2": "hy_oas",
+    # ALFRED vintage series (join only through macro_asof).
+    "CPIAUCSL": "cpi_inflation",
+    "M2SL": "money_supply_m2",
+    "INDPRO": "industrial_prod",
+}
 
-# Placeholder: empty pct-change column list. Needed by modules.point_in_time
-# (_vintage_feature_frame).
-MACRO_PCT_CHANGE_COLS: list[str] = []
+# Revised national-accounts series. Needed by modules.point_in_time
+# (_coerce_vintages / macro_asof).
+MACRO_VINTAGE_SERIES: tuple[str, ...] = ("CPIAUCSL", "M2SL", "INDPRO")
 
-# Placeholder: empty vintage series ids. Needed by modules.point_in_time
-# (macro_asof callers).
-MACRO_VINTAGE_SERIES: tuple[str, ...] = ()
+# Growth-rate columns derived from ALFRED levels. Needed by
+# modules.point_in_time (_vintage_feature_frame).
+MACRO_PCT_CHANGE_COLS: list[str] = [
+    "cpi_inflation",
+    "money_supply_m2",
+    "industrial_prod",
+]
 
 # Placeholder: keep fixed-income factor path off for stocks. Needed by
 # modules.dynamic_beta_estimator (factors_for_ticker via getattr).

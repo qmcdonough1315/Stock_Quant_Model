@@ -44,5 +44,6 @@ Among other ETF artifacts: `data_ingestion.py`, `factor_forecaster.py`,
 `portfolio_optimizer.py`, ETF `config.py` (`ETF_CATEGORIES`, options/paper
 constants), `main.py`, options / paper-portfolio / `etf_orders` / Alpaca / IV
 bootstrap modules, other workflows, and data caches. Runtime pins omit
-`lightgbm`, `yfinance`, `pandas-datareader`, `supabase`, `databento`,
-`thetadata`, and `alpaca-py`.
+`lightgbm`, `pandas-datareader`, `supabase`, `databento`, `thetadata`, and
+`alpaca-py`. Phase 1 adds stock-local `yfinance` + `requests` only (see
+`requirements.txt`); do not vendor ETF `data_ingestion.py`.
