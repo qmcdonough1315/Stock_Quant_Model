@@ -8,7 +8,7 @@ calls, no paper trading, and no scheduled GitHub Actions in Phases 0–1.
 Structure-only scaffold: vendored PIT + Ridge+Kalman helpers, stock-local
 config stand-ins, Supabase exporter denylist (`stock_` prefix only).
 
-## Phase 1 (this phase)
+## Phase 1
 
 Lands:
 
@@ -20,10 +20,23 @@ Lands:
   vendored `macro_asof` / `ken_french_asof`
 - Local refresh script `scripts/refresh_free_data.py` (not CI)
 
+## Phase 2 (this phase)
+
+Lands:
+
+- **CIK map** from SEC `company_tickers.json` with dated snapshots
+  (`modules/cik_map.py`) — at decision date `t`, only a map whose `as_of ≤ t`
+- **Companyfacts fundamentals** with a minimal us-gaap tag allowlist and
+  filing-date PIT joins (`modules/fundamentals.py`): at `t`, only facts with
+  `filed ≤ t` (period `end` does not extend visibility)
+- **Report-only value screens** (`modules/screens.py`) over the Phase 1
+  universe — fail closed on missing inputs; rank passers by book-to-market
+- Local `scripts/refresh_edgar.py` and `scripts/run_screens.py` (not CI)
+
 ## Deferred (later phases)
 
-- SEC EDGAR filings / companyfacts / fundamentals / CIK mapping
-- Factor and supply-shock screens
+- Catalyst calendar and event study vs VOO
+- Marky / Cher thesis labels intersected with screens
 - UAMY-vs-VNP gate
 - Marky thesis labels
 - VOO-benchmarked backtest

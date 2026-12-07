@@ -1,0 +1,51 @@
+{
+  "cik": "0000000001",
+  "entityName": "AAA PIT",
+  "facts": {
+    "us-gaap": {
+      "Assets": {
+        "units": {
+          "USD": [
+            {"end": "2020-09-30", "val": 80000000, "filed": "2020-11-10", "fy": 2020, "fp": "FY", "form": "10-K"}
+          ]
+        }
+      },
+      "Liabilities": {
+        "units": {
+          "USD": [
+            {"end": "2020-09-30", "val": 30000000, "filed": "2020-11-10", "fy": 2020, "fp": "FY", "form": "10-K"}
+          ]
+        }
+      },
+      "StockholdersEquity": {
+        "units": {
+          "USD": [
+            {"end": "2020-09-30", "val": 50000000, "filed": "2020-11-10", "fy": 2020, "fp": "FY", "form": "10-K"},
+            {"end": "2020-09-30", "val": 999000000, "filed": "2021-02-01", "fy": 2020, "fp": "FY", "form": "10-K"}
+          ]
+        }
+      },
+      "EntityCommonStockSharesOutstanding": {
+        "units": {
+          "shares": [
+            {"end": "2020-09-30", "val": 1000000, "filed": "2020-11-10", "fy": 2020, "fp": "FY", "form": "10-K"}
+          ]
+        }
+      },
+      "NetIncomeLoss": {
+        "units": {
+          "USD": [
+            {"end": "2020-09-30", "val": 1000000, "filed": "2020-11-10", "fy": 2020, "fp": "FY", "form": "10-K"}
+          ]
+        }
+      },
+      "OperatingIncomeLoss": {
+        "units": {
+          "USD": [
+            {"end": "2020-09-30", "val": 2000000, "filed": "2020-11-10", "fy": 2020, "fp": "FY", "form": "10-K"}
+          ]
+        }
+      }
+    }
+  }
+}

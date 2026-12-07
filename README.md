@@ -27,8 +27,9 @@ import a Supabase client.
 - Long-only paper sleeve; `SLEEVE_CAPITAL_USD = 0` until a later phase beats
   **VOO** out of sample
 - Tradable universe: US-listed stocks + ADRs; non-US listings research-only
-- Free v1 data only (Yahoo, FRED/ALFRED, Ken French, Nasdaq Trader listings;
-  SEC EDGAR and Marky/Cher wait for later phases)
+- Free v1 data only (Yahoo, FRED/ALFRED, Ken French, Nasdaq Trader listings,
+  SEC EDGAR companyfacts for fundamentals; Marky/Cher and catalyst screens wait
+  for later phases)
 - Federal TLH in scope for the long book (not implemented in Phase 1)
 - Benchmark: VOO
 - Long-short and margin: out of scope
@@ -65,6 +66,34 @@ import a Supabase client.
 export FRED_API_KEY=your_key   # see .env.example
 PYTHONPATH=. python scripts/refresh_free_data.py --tickers AAPL,MSFT \
   --adr-overlay path/to/adr_tickers.csv
+```
+
+## Fundamentals (SEC EDGAR)
+
+- Source: free SEC **`company_tickers.json`** (CIK map) and **`companyfacts`**
+  XBRL JSON for a small allowlisted fact set (`config.EDGAR_FACT_TAGS`).
+- Cache root: `data/edgar/` (`EDGAR_CACHE_DIR`; gitignored). CI uses fixtures
+  under `tests/fixtures/edgar/`.
+- **Fair access:** set `SEC_USER_AGENT` to a contact string before live pulls
+  (`scripts/refresh_edgar.py` refuses the placeholder from `.env.example`).
+- **Point-in-time:** fundamentals use filing date `filed ≤ as_of`; CIK maps use
+  the newest dated snapshot with `map_as_of ≤ as_of`.
+
+```bash
+export SEC_USER_AGENT="QuirkMacro research you@example.com"
+PYTHONPATH=. python scripts/refresh_edgar.py --tickers AAPL,MSFT --as-of 2026-12-01
+```
+
+## Screens (report-only)
+
+- `modules/screens.py` applies value-leaning filters (market cap, book-to-market,
+  liabilities/equity, positive equity) to the Phase 1 tradable universe. Output is
+  **research only** — no weights, orders, or price targets.
+- Local runner (not CI):
+
+```bash
+PYTHONPATH=. python scripts/run_screens.py --as-of 2026-12-01
+# writes data/screens_{as_of}.csv (gitignored)
 ```
 
 ## Setup
