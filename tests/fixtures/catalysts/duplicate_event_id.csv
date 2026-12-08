@@ -1,0 +1,3 @@
+event_id,event_date,title,tickers,source
+dup_evt,2024-01-01,First,DUP,seed
+dup_evt,2024-01-02,Second,DUP,seed

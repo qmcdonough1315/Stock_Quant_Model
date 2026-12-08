@@ -20,7 +20,7 @@ Lands:
   vendored `macro_asof` / `ken_french_asof`
 - Local refresh script `scripts/refresh_free_data.py` (not CI)
 
-## Phase 2 (this phase)
+## Phase 2
 
 Lands:
 
@@ -33,13 +33,26 @@ Lands:
   universe — fail closed on missing inputs; rank passers by book-to-market
 - Local `scripts/refresh_edgar.py` and `scripts/run_screens.py` (not CI)
 
+## Phase 3 (this phase)
+
+Lands:
+
+- **Catalyst calendar** (`modules/catalyst_calendar.py`) — committed seed at
+  `data/catalysts/catalyst_calendar.seed.csv` (optional override via
+  `CATALYST_CALENDAR_PATH`)
+- **Report-only event study vs VOO** (`modules/event_study.py`) — daily simple
+  returns and cumulative abnormal return (CAR) defined as the difference of
+  chained simple returns (ticker − VOO) from the window start through each day;
+  missing price days are skipped (not forward-filled). Linked tickers outside
+  the Phase 1 tradable universe remain in the report with `in_universe=False`.
+- Local `scripts/run_event_study.py` (not CI)
+
 ## Deferred (later phases)
 
-- Catalyst calendar and event study vs VOO
-- Marky / Cher thesis labels intersected with screens
+- Marky / Cher thesis labels intersected with screens and catalysts
 - UAMY-vs-VNP gate
-- Marky thesis labels
-- VOO-benchmarked backtest
+- VOO-benchmarked full-book backtest / paper ledger
+- quirkmacro.com Stocks tab / pick log
 - `apply_delist` price/return clipping (no real delist source yet)
 
 ## Isolation

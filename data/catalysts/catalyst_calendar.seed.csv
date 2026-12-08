@@ -1,0 +1,4 @@
+event_id,event_date,title,tickers,source,notes,region,theme
+china_ga_ge_export_2023,2023-07-03,China MoCOMM gallium/germanium export licensing announcement,MP|MTRN|UUUU,seed,"Announcement date 2023-07-03 (effective controls widely cited 2023-08-01). See PRC Ministry of Commerce/CGM catalog notice on Ga/Ge items. Linked US/ADR critical-mineral names for research tagging only.",China,export_control
+synthetic_capacity_2024,2024-03-15,Synthetic US fab capacity headline (seed test row),SYN1|SYN2,seed,Synthetic row for CI event-study coverage; not a live news scrape.,US,supply_shock
+synthetic_policy_2025,2025-01-10,Synthetic policy deadline placeholder,SYN2,seed,Second synthetic seed event so the calendar is not a single-row toy.,US,policy
