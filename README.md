@@ -96,6 +96,36 @@ PYTHONPATH=. python scripts/run_screens.py --as-of 2026-12-01
 # writes data/screens_{as_of}.csv (gitignored)
 ```
 
+## Catalyst calendar
+
+- Dated supply-shock / policy / capacity events linked to US/ADR tickers.
+- Committed seed: `data/catalysts/catalyst_calendar.seed.csv` (override locally
+  with env `CATALYST_CALENDAR_PATH`). CI uses copies under `tests/fixtures/catalysts/`.
+- Required columns: `event_id`, `event_date` (YYYY-MM-DD), `title`, `tickers`
+  (pipe- or semicolon-separated), `source`. Optional: `notes`, `region`, `theme`.
+- Loader: `modules/catalyst_calendar.py` (validates rows and rejects duplicate
+  `event_id`).
+
+## Event study (report-only)
+
+- `modules/event_study.py` measures linked names vs **VOO** around each catalyst
+  date using Yahoo daily prices (fixture/cache-first). Output is **research only**
+  — not trade recommendations; CSV columns avoid buy/sell/hold language.
+- Window knobs in `config.py`: `EVENT_STUDY_PRE_DAYS`, `EVENT_STUDY_POST_DAYS`
+  (trading days before/after the event trading day on the VOO calendar).
+- **CAR** (cumulative abnormal return vs VOO): difference of chained simple
+  returns from the first window day through each report day (stock − VOO).
+- Tickers outside the Phase 1 tradable universe stay in the report with
+  `in_universe=False`. Missing paired price days are skipped (audit count in
+  summary), not forward-filled.
+- Local runner (not CI):
+
+```bash
+PYTHONPATH=. python scripts/run_event_study.py --all
+# or: --event-id china_ga_ge_export_2023
+# writes data/event_studies/event_study_daily.csv and event_study_summary.csv
+```
+
 ## Setup
 
 ```bash

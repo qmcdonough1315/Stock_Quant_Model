@@ -24,6 +24,9 @@ htmlcov/
 
 # Local data caches / research outputs
 data/
+!data/catalysts/
+data/catalysts/*
+!data/catalysts/catalyst_calendar.seed.csv
 artifacts/
 *.parquet
 *.h5

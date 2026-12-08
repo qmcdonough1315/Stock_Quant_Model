@@ -84,6 +84,25 @@ EDGAR_FACT_TAGS: tuple[str, ...] = (
 )
 
 # ---------------------------------------------------------------------------
+# Catalyst calendar + report-only event study (Phase 3)
+# ---------------------------------------------------------------------------
+
+_REPO_ROOT = Path(__file__).resolve().parent
+# Committed seed; override locally via CATALYST_CALENDAR_PATH (gitignored paths OK).
+CATALYST_CALENDAR_SEED_PATH = _REPO_ROOT / "data" / "catalysts" / "catalyst_calendar.seed.csv"
+CATALYST_CALENDAR_PATH = Path(
+    os.environ.get("CATALYST_CALENDAR_PATH", str(CATALYST_CALENDAR_SEED_PATH))
+)
+
+# Research knobs: trading-day window around the event trading day (see modules/event_study.py).
+# PRE = count of trading days strictly before the event day; event day is day 0; POST after.
+EVENT_STUDY_PRE_DAYS = 5
+EVENT_STUDY_POST_DAYS = 10
+
+# Local research outputs (gitignored via data/).
+EVENT_STUDY_OUTPUT_DIR = DATA_CACHE_DIR / "event_studies"
+
+# ---------------------------------------------------------------------------
 # Kalman knobs (used by vendored dynamic_beta_estimator via getattr)
 # Single-name stock defaults may differ from the ETF book; revisit later.
 # ---------------------------------------------------------------------------

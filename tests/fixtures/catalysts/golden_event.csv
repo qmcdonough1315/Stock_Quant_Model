@@ -1,0 +1,2 @@
+event_id,event_date,title,tickers,source,notes,region,theme
+golden_syn1,2020-12-10,Golden CAR fixture event,SYN1,seed,Hand-computed CAR test row,US,test
