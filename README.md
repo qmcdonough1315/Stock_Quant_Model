@@ -148,6 +148,28 @@ PYTHONPATH=. python scripts/run_thesis_intersection.py --as-of 2026-12-06
 # writes data/labels/out/thesis_intersection_{as_of}.csv (gitignored)
 ```
 
+## Backtest (report-only, unit NAV)
+
+- Phase 5 measures a long-only equal-weight selector vs **VOO** on a **unit NAV**
+  (starts at 1.0). `SLEEVE_CAPITAL_USD` remains **0** — this is not a dollar
+  paper ledger and does not emit trade recommendations.
+- Rebalance default: `STOCK_BACKTEST_REBALANCE_MONTHS = 12` (north-star ~1-year
+  hold preference). `LIVE_LABELS.rebalance_step_months` stays **3** / frozen.
+- Selector filters (starting research knobs): min `status_ordinal` (default 0),
+  require screen pass when screens were requested (default on), optional Cher
+  tag (default off), hard cap `STOCK_BACKTEST_MAX_NAMES` (default 20).
+- Empty book: sleeve stays uninvested (flat NAV); do not substitute VOO inside
+  the sleeve. Benchmark VOO still compounds.
+- **Pre-tax only.** Survivorship is incomplete (`STOCK_SURVIVORSHIP_COMPLETE =
+  False`); results may be biased toward survivors.
+- Local runner (not CI); writes under `data/backtests/` (gitignored):
+
+```bash
+PYTHONPATH=. python scripts/run_stock_backtest.py \
+  --start 2020-01-02 --end 2024-12-31
+# writes sleeve_nav_daily.csv, sleeve_weights.csv, sleeve_summary.json
+```
+
 ## Setup
 
 ```bash

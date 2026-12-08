@@ -1,0 +1,5 @@
+ticker,inception_date,delist_date,listing_type,source
+AAA,2018-01-01,,US,fixture
+BBB,2018-01-01,,US,fixture
+CCC,2018-01-01,,US,fixture
+DDD,2018-01-01,,US,fixture

@@ -1,0 +1,6 @@
+ticker,pass,reasons,book_to_market
+AAA,True,,0.5
+BBB,True,,0.4
+CCC,True,,0.3
+DDD,False,below_min_book_to_market,0.05
+OUTX,True,,0.9

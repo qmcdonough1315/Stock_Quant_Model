@@ -1,0 +1,7 @@
+thesis_id,thesis_name,as_of,status_ordinal,note,tickers
+T_A,Alpha,2023-12-01,1,working early,AAA|OUTX
+T_B,Beta,2023-12-01,0,open,BBB
+T_C,Gamma,2023-12-01,1,working,CCC
+T_D,Delta,2023-12-01,1,working,DDD
+T_BAD,Falsified,2023-12-01,-2,falsified,AAA
+T_B,Beta,2024-06-01,1,later upgrade,BBB

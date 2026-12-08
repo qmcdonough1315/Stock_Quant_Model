@@ -1,0 +1,2 @@
+event_id,event_date,title,tickers,source,notes,region,theme
+evt_test_2023,2023-06-01,Test event,AAA,fixture,,US,test
