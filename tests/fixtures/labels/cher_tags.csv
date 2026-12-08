@@ -1,0 +1,4 @@
+tag_id,theme,tickers,as_of,source,notes
+cher_hbm,hbm,MU|PASS1,2026-12-04,seed,HBM theme with MU and stub passer
+cher_critmin,critical_minerals,MP|FAIL1,2026-12-04,seed,Critical minerals + stub failer; MP overlaps Ga/Ge catalyst
+cher_future,future_theme,ZZZZ,2099-01-01,seed,Should be excluded when as_of is 2026-12-06

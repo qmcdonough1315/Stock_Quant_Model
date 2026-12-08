@@ -1,7 +1,7 @@
 # Design notes
 
 Long-only stock-selection research sleeve. No Databento, no Supabase client
-calls, no paper trading, and no scheduled GitHub Actions in Phases 0–1.
+calls, no paper trading, and no scheduled GitHub Actions in Phases 0–4.
 
 ## Phase 0
 
@@ -33,7 +33,7 @@ Lands:
   universe — fail closed on missing inputs; rank passers by book-to-market
 - Local `scripts/refresh_edgar.py` and `scripts/run_screens.py` (not CI)
 
-## Phase 3 (this phase)
+## Phase 3
 
 Lands:
 
@@ -47,11 +47,22 @@ Lands:
   the Phase 1 tradable universe remain in the report with `in_universe=False`.
 - Local `scripts/run_event_study.py` (not CI)
 
+## Phase 4 (this phase)
+
+Lands:
+
+- **Marky thesis labels** (`modules/marky_tags.py`) — committed seed at
+  `data/labels/marky_labels.seed.csv`; latest `as_of ≤ t` per `thesis_id`
+- **Cher theme tags** (`modules/cher_tags.py`) — committed seed at
+  `data/labels/cher_tags.seed.csv`; fixtures only (no live scrape / PDF parse)
+- **Report-only intersection** (`modules/thesis_intersection.py`) — Marky × Cher
+  × optional Phase 2 screen pass/fail × Phase 3 catalyst event links
+- Local `scripts/run_thesis_intersection.py` (not CI)
+
 ## Deferred (later phases)
 
-- Marky / Cher thesis labels intersected with screens and catalysts
 - UAMY-vs-VNP gate
-- VOO-benchmarked full-book backtest / paper ledger
+- VOO-benchmarked sleeve backtest / paper ledger (`SLEEVE_CAPITAL_USD > 0`)
 - quirkmacro.com Stocks tab / pick log
 - `apply_delist` price/return clipping (no real delist source yet)
 

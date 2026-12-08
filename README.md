@@ -28,8 +28,8 @@ import a Supabase client.
   **VOO** out of sample
 - Tradable universe: US-listed stocks + ADRs; non-US listings research-only
 - Free v1 data only (Yahoo, FRED/ALFRED, Ken French, Nasdaq Trader listings,
-  SEC EDGAR companyfacts for fundamentals; Marky/Cher and catalyst screens wait
-  for later phases)
+  SEC EDGAR companyfacts for fundamentals; Marky/Cher thesis tags and catalyst
+  calendar are fixture/CSV research inputs — not live scrapes)
 - Federal TLH in scope for the long book (not implemented in Phase 1)
 - Benchmark: VOO
 - Long-short and margin: out of scope
@@ -124,6 +124,28 @@ PYTHONPATH=. python scripts/run_screens.py --as-of 2026-12-01
 PYTHONPATH=. python scripts/run_event_study.py --all
 # or: --event-id china_ga_ge_export_2023
 # writes data/event_studies/event_study_daily.csv and event_study_summary.csv
+```
+
+## Labels (Marky / Cher — report-only)
+
+- Committed seeds: `data/labels/marky_labels.seed.csv` and
+  `data/labels/cher_tags.seed.csv` (override with `MARKY_LABELS_PATH` /
+  `CHER_TAGS_PATH`). CI uses copies under `tests/fixtures/labels/`.
+- **Marky** columns: `thesis_id`, `thesis_name`, `as_of`, `status_ordinal`,
+  optional `note`, optional `tickers` (pipe-separated).
+- **Status ordinal** (ETF `marky_labels.py` convention): `working` → **1**,
+  `open` / `too early` → **0**, `not working` → **-1**, `falsified` → **-2**.
+- **Cher** columns: `tag_id`, `theme`, `tickers`, `as_of`, `source`, optional
+  `notes`. Seeds are synthetic (`source=seed`); no PDF parsing or live scrape.
+- Intersection (`modules/thesis_intersection.py`) joins latest Marky rows with
+  `as_of ≤ t`, Cher tags with `as_of ≤ t`, optional Phase 2 screen pass/fail,
+  and Phase 3 catalyst `event_id`s whose tickers overlap. **Research only** —
+  no weights, orders, or price targets. Sort order is display-only.
+- Local runner (not CI); default as-of `THESIS_INTERSECT_ASOF` (2026-12-06):
+
+```bash
+PYTHONPATH=. python scripts/run_thesis_intersection.py --as-of 2026-12-06
+# writes data/labels/out/thesis_intersection_{as_of}.csv (gitignored)
 ```
 
 ## Setup
