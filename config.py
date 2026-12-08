@@ -51,6 +51,39 @@ STOCK_SURVIVORSHIP_COMPLETE = False
 FRED_API_KEY = os.environ.get("FRED_API_KEY", "")
 
 # ---------------------------------------------------------------------------
+# SEC EDGAR (Phase 2) — fair-access User-Agent; required for live refresh only
+# ---------------------------------------------------------------------------
+
+_SEC_USER_AGENT_PLACEHOLDER = "QuirkMacro research quirkmacro@example.com"
+SEC_USER_AGENT = os.environ.get("SEC_USER_AGENT", _SEC_USER_AGENT_PLACEHOLDER).strip()
+
+# On-disk EDGAR cache (gitignored via data/). Never commit SEC pulls or secrets.
+EDGAR_CACHE_DIR = DATA_CACHE_DIR / "edgar"
+
+# ---------------------------------------------------------------------------
+# Report-only value screens (Phase 2) — starting values; revisit in research
+# ---------------------------------------------------------------------------
+
+# Market cap = last close × shares outstanding (companyfacts); missing → fail closed.
+SCREEN_MIN_MARKET_CAP_USD = 50_000_000.0
+# Value tilt uses book-to-market (book equity / market cap); higher is cheaper.
+SCREEN_MIN_BOOK_TO_MARKET = 0.15
+# Leverage proxy: total liabilities / book equity (EBITDA sparse in EDGAR).
+SCREEN_MAX_LIABILITIES_TO_EQUITY = 3.0
+# Quality floor: require book equity strictly positive.
+SCREEN_REQUIRE_POSITIVE_EQUITY = True
+
+# Minimal companyfacts tag allowlist (us-gaap names); used by modules/fundamentals.py.
+EDGAR_FACT_TAGS: tuple[str, ...] = (
+    "Assets",
+    "Liabilities",
+    "StockholdersEquity",
+    "NetIncomeLoss",
+    "OperatingIncomeLoss",
+    "EntityCommonStockSharesOutstanding",
+)
+
+# ---------------------------------------------------------------------------
 # Kalman knobs (used by vendored dynamic_beta_estimator via getattr)
 # Single-name stock defaults may differ from the ETF book; revisit later.
 # ---------------------------------------------------------------------------
