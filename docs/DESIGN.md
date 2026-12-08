@@ -1,7 +1,7 @@
 # Design notes
 
 Long-only stock-selection research sleeve. No Databento, no Supabase client
-calls, no paper trading, and no scheduled GitHub Actions in Phases 0–4.
+calls, no paper trading, and no scheduled GitHub Actions in Phases 0–5.
 
 ## Phase 0
 
@@ -47,7 +47,7 @@ Lands:
   the Phase 1 tradable universe remain in the report with `in_universe=False`.
 - Local `scripts/run_event_study.py` (not CI)
 
-## Phase 4 (this phase)
+## Phase 4
 
 Lands:
 
@@ -59,10 +59,25 @@ Lands:
   × optional Phase 2 screen pass/fail × Phase 3 catalyst event links
 - Local `scripts/run_thesis_intersection.py` (not CI)
 
+## Phase 5 (this phase)
+
+Lands:
+
+- **Report-only VOO-benchmarked sleeve backtest** with **unit capital** (NAV
+  starts at 1.0). `SLEEVE_CAPITAL_USD` stays **0** — no dollar paper ledger.
+- Equal-weight selector (`modules/stock_selector.py`) over Phase 4 intersection
+  + Phase 1 tradable membership, with status / screen / optional Cher filters
+  and a max-names cap
+- Walk-forward engine (`modules/stock_backtest.py`) vs `VOO`; pre-tax metrics
+  only; survivorship warning when membership history is incomplete
+- Local `scripts/run_stock_backtest.py` (not CI)
+
 ## Deferred (later phases)
 
 - UAMY-vs-VNP gate
-- VOO-benchmarked sleeve backtest / paper ledger (`SLEEVE_CAPITAL_USD > 0`)
+- Dollar paper ledger / lot tracking when Quinn accepts OOS quality
+  (`SLEEVE_CAPITAL_USD > 0`) — distinct from Phase 5 unit-NAV measurement
+- After-tax / federal TLH simulation before any “≥2% vs VOO after tax” claim
 - quirkmacro.com Stocks tab / pick log
 - `apply_delist` price/return clipping (no real delist source yet)
 

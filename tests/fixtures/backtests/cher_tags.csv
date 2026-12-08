@@ -1,0 +1,4 @@
+tag_id,theme,tickers,as_of,source,notes
+cher_a,theme_a,AAA|BBB,2023-11-15,seed,pair
+cher_c,theme_c,CCC|DDD,2023-11-15,seed,pair2
+cher_future,future,AAA,2099-01-01,seed,lookahead

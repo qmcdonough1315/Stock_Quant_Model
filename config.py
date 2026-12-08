@@ -121,6 +121,27 @@ THESIS_INTERSECT_ASOF = os.environ.get("THESIS_INTERSECT_ASOF", "2026-12-06")
 THESIS_INTERSECT_OUTPUT_DIR = DATA_CACHE_DIR / "labels" / "out"
 
 # ---------------------------------------------------------------------------
+# Report-only VOO sleeve backtest (Phase 5) — starting research knobs
+# (not LIVE_LABELS-tuned; do not edit BACKTEST_PERIODS["LIVE_LABELS"] step)
+# ---------------------------------------------------------------------------
+
+# ~1-year hold preference (north star); research starting value, not a hard rule.
+STOCK_BACKTEST_REBALANCE_MONTHS = 12
+# Hard cap on equal-weight names per rebalance (display/research sort, then cut).
+STOCK_BACKTEST_MAX_NAMES = 20
+# Keep working/open (ordinal >= 0); drop not working / falsified.
+STOCK_BACKTEST_MIN_STATUS_ORDINAL = 0
+# When screens were requested: exclude screen_pass false or null.
+STOCK_BACKTEST_REQUIRE_SCREEN_PASS = True
+# Optional tighter filter: require a non-null Cher tag_id (default off).
+STOCK_BACKTEST_REQUIRE_CHER_TAG = False
+# Local research outputs (gitignored via data/).
+STOCK_BACKTEST_OUTPUT_DIR = DATA_CACHE_DIR / "backtests"
+# Optional Quinn-local research window (CLI can still override --start/--end).
+STOCK_BACKTEST_DEFAULT_START = os.environ.get("STOCK_BACKTEST_DEFAULT_START", "2020-01-02")
+STOCK_BACKTEST_DEFAULT_END = os.environ.get("STOCK_BACKTEST_DEFAULT_END", "2024-12-31")
+
+# ---------------------------------------------------------------------------
 # Kalman knobs (used by vendored dynamic_beta_estimator via getattr)
 # Single-name stock defaults may differ from the ETF book; revisit later.
 # ---------------------------------------------------------------------------
