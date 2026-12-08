@@ -103,6 +103,24 @@ EVENT_STUDY_POST_DAYS = 10
 EVENT_STUDY_OUTPUT_DIR = DATA_CACHE_DIR / "event_studies"
 
 # ---------------------------------------------------------------------------
+# Marky / Cher thesis tags + report-only intersection (Phase 4)
+# ---------------------------------------------------------------------------
+
+# Committed seeds; override locally via env or CLI (gitignored paths OK).
+MARKY_LABELS_SEED_PATH = _REPO_ROOT / "data" / "labels" / "marky_labels.seed.csv"
+MARKY_LABELS_PATH = Path(
+    os.environ.get("MARKY_LABELS_PATH", str(MARKY_LABELS_SEED_PATH))
+)
+CHER_TAGS_SEED_PATH = _REPO_ROOT / "data" / "labels" / "cher_tags.seed.csv"
+CHER_TAGS_PATH = Path(os.environ.get("CHER_TAGS_PATH", str(CHER_TAGS_SEED_PATH)))
+
+# Default as-of for the local intersection runner (override with --as-of).
+THESIS_INTERSECT_ASOF = os.environ.get("THESIS_INTERSECT_ASOF", "2026-12-06")
+
+# Local research outputs (gitignored via data/labels/* except seeds).
+THESIS_INTERSECT_OUTPUT_DIR = DATA_CACHE_DIR / "labels" / "out"
+
+# ---------------------------------------------------------------------------
 # Kalman knobs (used by vendored dynamic_beta_estimator via getattr)
 # Single-name stock defaults may differ from the ETF book; revisit later.
 # ---------------------------------------------------------------------------

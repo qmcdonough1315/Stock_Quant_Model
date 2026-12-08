@@ -1,0 +1,5 @@
+thesis_id,thesis_name,as_of,status_ordinal,note,tickers
+T1,Contracted HBM mispriced,2026-12-06,1,working (test 17 Dec); inspired by Marky 2026-12-06 scorecard,MU
+T9,Bull-steepener,2026-12-06,-1,not working at falsifier (2s30s); inspired by Marky 2026-12-06 scorecard,
+T10,MU vs SNDK,2026-11-29,1,prior week working (superseded by 2026-12-06 when present),MU|SNDK
+T10,MU vs SNDK,2026-12-06,-1,not working; SNDK leads; inspired by Marky 2026-12-06 scorecard,MU|SNDK

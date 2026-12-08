@@ -27,6 +27,10 @@ data/
 !data/catalysts/
 data/catalysts/*
 !data/catalysts/catalyst_calendar.seed.csv
+!data/labels/
+data/labels/*
+!data/labels/marky_labels.seed.csv
+!data/labels/cher_tags.seed.csv
 artifacts/
 *.parquet
 *.h5

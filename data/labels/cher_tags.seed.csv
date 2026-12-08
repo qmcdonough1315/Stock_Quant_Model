@@ -1,0 +1,5 @@
+tag_id,theme,tickers,as_of,source,notes
+cher_hbm_seed,hbm,MU|SNDK,2026-12-04,seed,Synthetic seed from Cher Briefing #4 memory tightness themes
+cher_abf_seed,abf_substrate,IBIDEN|MU,2026-12-04,seed,Synthetic ABF/substrate theme; MU overlap for intersection tests
+cher_gas_seed,gas_turbine,GEV,2026-12-04,seed,Synthetic gas-turbine theme (GE Vernova)
+cher_critmin_seed,critical_minerals,MP|MTRN,2026-12-04,seed,Synthetic critical-minerals tag; overlaps Phase 3 Ga/Ge catalyst
